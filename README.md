@@ -11,19 +11,67 @@
 
 ## 1. Identité du projet
 
-**Ludex** classe les jeux vidéo du plus joué au moins joué, d'après le nombre de joueurs connectés en direct sur Steam. Chaque jeu a sa fiche avec :
-- ses statistiques de fréquentation (joueurs connectés, pic, moyenne, variation sur 24 h, courbe sur 24 h, 7 jours ou 30 jours) ;
-- des **guides** écrits par la communauté : comment débuter, les quêtes, des astuces, des builds ;
-- des **avis** notés de 1 à 5 ;
-- un **forum** avec sujets et réponses.
+**Auteurs :** Lola (Membre A, Back & Data) et Jean-Baptiste (Membre B, Front, Visuel & Doc)
+**Contexte :** étude de cas du module Méthodologie DevOps, réalisée en binôme sur GitHub.
 
-L'onglet **SensLab** est un calibreur de sensibilité « par l'action ». Les convertisseurs classiques font une simple règle de trois entre deux jeux. Ici, le joueur suit une cible mouvante dans un mini-jeu de précision qui verrouille le pointeur de la souris. La SensLab mesure s'il dépasse la cible (overshoot) ou s'il reste derrière (undershoot), et resserre la sensibilité en 4 rounds. Elle donne ensuite la valeur exacte à copier dans CS2, Valorant, Apex Legends, Overwatch 2 et Fortnite.
+### Le problème
+Quand on cherche un jeu, les informations sont éparpillées. Les chiffres de fréquentation sont sur un site, les guides sur un wiki, les avis ailleurs et les discussions sur un forum. Pour régler sa souris, les convertisseurs existants font une simple règle de trois entre deux jeux : ils ne disent pas si la sensibilité convient vraiment au joueur.
+
+### L'objectif du site
+Ludex réunit au même endroit :
+1. **Savoir ce qui se joue en ce moment** : un classement des jeux du plus joué au moins joué, à partir des chiffres réels de Steam.
+2. **Apprendre à jouer** : des guides écrits par la communauté pour débuter, avancer dans les quêtes, progresser et construire son personnage.
+3. **Choisir et échanger** : des avis notés et un forum par jeu.
+4. **Bien régler sa souris** : la SensLab trouve la sensibilité qui convient physiquement au joueur, puis la convertit pour ses jeux.
+
+**Public visé :** les joueurs PC qui veulent découvrir des jeux, progresser ou régler leur sensibilité, en particulier sur les jeux de tir compétitifs.
+
+### Les fonctionnalités
+
+**Classement et statistiques**
+- Les jeux sont classés en direct selon le nombre de joueurs connectés sur Steam. Le top 3 est mis en avant.
+- Pour chaque jeu : joueurs actuels, pic sur 24 h, variation sur 24 h, mini-courbe et note moyenne.
+- Vue d'ensemble : total des joueurs suivis, répartition par genre, plus fortes hausses et baisses du jour.
+- Recherche par nom ou studio, filtre par genre, tri (plus joués, moins joués, pic, tendance, mieux notés).
+- Mise à jour automatique toutes les 10 minutes, et bouton « Actualiser ».
+
+**Fiche d'un jeu**
+- Rang au classement, studio, année, genres et description.
+- Six indicateurs : joueurs connectés, pic 24 h, moyenne 24 h, pic sur 7 jours, variation, note.
+- Courbe interactive des joueurs sur 24 h, 7 jours ou 30 jours (moyenne et pic).
+- **Guides** classés en quatre catégories : Débuter, Quêtes, Astuces, Builds. Mise en forme simple avec sections et listes.
+- **Avis** notés de 1 à 5 étoiles, avec la répartition des notes. Un avis par joueur et par jeu, modifiable.
+- **Forum** : création de sujets, réponses, modification et suppression de ses propres messages.
+
+**SensLab, le calibreur de sensibilité**
+- Un mini-jeu de précision dans le navigateur, qui verrouille le pointeur de la souris.
+- **4 rounds** d'environ 15 secondes. À chaque round, une sensibilité haute puis une basse, avec à chaque fois du suivi de cible puis des micro-ajustements.
+- Il détecte si le joueur **dépasse** la cible (overshoot, trop rapide) ou **reste derrière** (undershoot, trop lent), et resserre la sensibilité à chaque round.
+- Le résultat est donné en **cm/360**, une mesure indépendante du jeu.
+- Il est converti pour **CS2, Valorant, Apex Legends, Overwatch 2 et Fortnite**, avec la ligne à copier dans le jeu ou dans son fichier de configuration.
+- Un convertisseur rapide (cm/360 vers chaque jeu) et l'historique de ses calibrages complètent l'outil.
+
+**Gestion des jeux**
+- Ajouter, modifier ou supprimer un jeu suivi.
+- Il suffit de donner l'identifiant Steam du jeu pour récupérer automatiquement son nombre de joueurs.
+
+**Choix techniques**
+- **Données Steam réelles** via l'API publique, gratuite et sans clé.
+- **Mode démonstration** automatique si Steam est injoignable, clairement signalé à l'écran.
+- **Pas de compte ni de mot de passe** : on choisit un pseudo, qui signe les avis, messages et guides. Seul l'auteur peut modifier ou supprimer son contenu.
+
+### Parcours type d'un utilisateur
+1. Il ouvre le **classement** et repère un jeu en forte hausse.
+2. Il ouvre sa **fiche** : courbe de fréquentation, note des joueurs.
+3. Il lit le guide **Débuter**, puis pose une question sur le **forum**.
+4. Après quelques parties, il laisse un **avis**.
+5. Il passe par la **SensLab** pour régler sa souris, et copie la valeur dans son jeu.
 
 | Classement | Fiche d'un jeu (guides) | SensLab |
 |---|---|---|
 | ![Classement](assets/capture-classement.png) | ![Fiche jeu](assets/capture-fiche-jeu.png) | ![SensLab](assets/capture-senslab.png) |
 
-**Le CRUD en base de données couvre :**
+### Le CRUD en base de données
 
 | Élément | Ajouter | Afficher | Modifier | Supprimer |
 |---|---|---|---|---|
@@ -182,30 +230,34 @@ Flask sert l'interface sur `http://localhost:5000/`. `frontend/js/api.js` envoie
 
 ## 4. Organisation du travail sur GitHub
 
-**Binôme :** Membre A (Back & Data) : _Prénom Nom (@compte)_ · Membre B (Front, Visuel & Doc) : _Prénom Nom (@compte)_
+**Binôme :** Lola, Membre A (Back & Data) · Jean-Baptiste, Membre B (Front, Visuel & Doc)
 
 | Rôle | Branche | Fichiers attribués |
 |---|---|---|
-| Membre A (Back & Data) | `back` | `backend/`, `.env.example` |
-| Membre B (Front, Visuel & Doc) | `front` | `frontend/`, `assets/`, `README.md` |
+| Lola, Membre A (Back & Data) | `back` | `backend/`, `.env.example` |
+| Jean-Baptiste, Membre B (Front, Visuel & Doc) | `front` | `frontend/`, `assets/`, `README.md` |
 
-**Contrat d'API :** les routes de la section 3 ont été fixées au démarrage. Le Membre B a codé `api.js` d'après ce contrat pendant que le Membre A développait le backend.
+**Contrat d'API :** les routes de la section 3 ont été fixées au démarrage. Jean-Baptiste a codé `api.js` d'après ce contrat pendant que Lola développait le backend.
 
 **Issues :**
-1. Base de données et données de départ (A)
-2. Synchronisation Steam et statistiques (A)
-3. API CRUD : jeux, avis, forum, guides (A)
-4. Conversions de sensibilité et résultats de la SensLab (A)
-5. Logo et interface du classement et des fiches (B)
-6. Mini-jeu SensLab (B)
-7. README et captures (B)
+1. Base de données et données de départ (Lola)
+2. Synchronisation Steam et statistiques (Lola)
+3. API CRUD : jeux, avis, forum, guides (Lola)
+4. Conversions de sensibilité et résultats de la SensLab (Lola)
+5. Logo et interface du classement et des fiches (Jean-Baptiste)
+6. Mini-jeu SensLab (Jean-Baptiste)
+7. README et captures (Jean-Baptiste)
 
 **Fonctionnement :**
 - Chacun a fait des commits réguliers sur sa branche.
 - Chaque fonctionnalité terminée a donné lieu à une Pull Request vers `main`, relue par l'autre membre.
 - L'issue correspondante était fermée ensuite, avec `Closes #n`.
 
-_Pull Requests : #… (à compléter)_
+**Pull Requests :**
+- [#8 Backend : API Flask + SQLite et synchronisation Steam](https://github.com/FluxY321/Ludex/pull/8), branche `back`, ferme les Issues #1 à #4
+- [#9 Frontend : classement, fiches jeux, SensLab et documentation](https://github.com/FluxY321/Ludex/pull/9), branche `front`, ferme les Issues #5 à #7
+
+Chaque PR est relue par l'autre membre avant sa fusion dans `main`. La démo statique est publiée depuis la branche `gh-pages`.
 
 ---
 
