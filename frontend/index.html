@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludex · Classements, guides et SensLab</title>
+<link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#classement"><img src="/assets/logo.png" alt="Logo Ludex"><span>LUDEX<small>Classements, guides et communauté des jeux vidéo</small></span></a>
+    <button class="me" id="me" data-act="pseudo"></button>
+  </div>
+  <nav class="wrap tabs" id="tabs">
+    <a href="#classement">Classement</a><a href="#senslab">SensLab</a><a href="#gestion">Gestion des jeux</a>
+  </nav>
+</header>
+<main class="wrap" id="main"><p class="note">Connexion à l'API…</p></main>
+<div id="layer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/senslab.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
