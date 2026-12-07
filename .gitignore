@@ -1,0 +1,19 @@
+# Secrets et configuration locale
+.env
+
+# Base de données locale (recréée automatiquement au premier lancement)
+backend/data/
+*.db
+*.db-journal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
