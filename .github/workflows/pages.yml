@@ -1,0 +1,57 @@
+# Mise en production de Ludex sur GitHub Pages.
+# GitHub Pages ne sait servir que des fichiers : cette Action fait tourner le vrai backend
+# (Flask + SQLite), récupère les chiffres Steam, exporte les réponses de l'API en JSON
+# et publie le site sur la branche gh-pages.
+name: Déploiement GitHub Pages
+
+on:
+  push:
+    branches: [main]          # à chaque fusion sur main
+  schedule:
+    - cron: "*/30 * * * *"    # toutes les 30 minutes : nouveaux chiffres Steam
+  workflow_dispatch:          # bouton « Run workflow » dans l'onglet Actions
+
+permissions:
+  contents: write             # pour pousser le site sur la branche gh-pages
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install -r backend/requirements.txt
+
+      # La base SQLite n'est jamais commitée : elle est gardée d'une exécution à l'autre
+      # dans le cache de GitHub Actions, ce qui construit l'historique des joueurs.
+      - name: Récupérer la base de données
+        uses: actions/cache@v4
+        with:
+          path: backend/data
+          key: ludex-db-${{ github.run_id }}
+          restore-keys: ludex-db-
+
+      - name: Synchroniser Steam et exporter le site
+        working-directory: backend
+        env:
+          DEMO_DATA: "off"
+        run: python export_static.py ../_site
+
+      - name: Publier sur la branche gh-pages
+        working-directory: _site
+        run: |
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Mise en production du $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
