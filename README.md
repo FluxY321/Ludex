@@ -67,9 +67,19 @@ Ludex réunit au même endroit :
 4. Après quelques parties, il laisse un **avis**.
 5. Il passe par la **SensLab** pour régler sa souris, et copie la valeur dans son jeu.
 
-| Classement | Fiche d'un jeu (guides) | SensLab |
-|---|---|---|
-| ![Classement](assets/capture-classement.png) | ![Fiche jeu](assets/capture-fiche-jeu.png) | ![SensLab](assets/capture-senslab.png) |
+Captures prises sur l'application lancée en local, avec les vrais chiffres de Steam :
+
+| Classement en direct | Fiche de Cyberpunk 2077 |
+|---|---|
+| ![Classement](assets/capture-classement.png) | ![Fiche jeu](assets/capture-fiche-jeu.png) |
+
+| Forum | Avis |
+|---|---|
+| ![Forum](assets/capture-forum.png) | ![Avis](assets/capture-avis.png) |
+
+| SensLab |
+|---|
+| ![SensLab](assets/capture-senslab.png) |
 
 ### Le CRUD en base de données
 
