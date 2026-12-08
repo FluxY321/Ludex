@@ -125,6 +125,8 @@ cd backend
 python app.py
 ```
 
+> **Si `Activate.ps1` affiche « l'exécution de scripts est désactivée sur ce système »**, c'est la protection par défaut de Windows. Tapez une seule fois `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, répondez **O**, puis relancez `.venv\Scripts\Activate.ps1`. Si cette commande est interdite sur votre poste (ordinateur d'école), lancez directement `.venv\Scripts\python.exe -m pip install -r backend\requirements.txt`, puis `cd backend` et `..\.venv\Scripts\python.exe app.py`.
+
 Ouvrir ensuite **http://localhost:5000**.
 
 Au premier lancement :
@@ -292,4 +294,9 @@ Chaque PR est relue par l'autre membre avant sa fusion dans `main`. La démo sta
 - **Police manquante.** Un style `font-family: Sora` écrit sans police de secours affichait les noms de jeux en police à empattements quand Sora ne se chargeait pas. Une police de secours a été ajoutée.
 - **Égalités dans la dichotomie de la SensLab.** Avec deux scores égaux, l'algorithme gardait toujours la sensibilité haute. Les égalités sont maintenant départagées par la tendance (dépassement ou retard).
 
-_À compléter : ce que vous avez vérifié ou corrigé vous-mêmes pendant la séance._
+**Ce que nous avons vérifié et corrigé nous-mêmes**
+- **Installation sous Windows** : en suivant notre propre guide, la commande `.venv\Scripts\Activate.ps1` a été bloquée par PowerShell (« l'exécution de scripts est désactivée sur ce système »). Nous avons trouvé la solution (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`) et l'avons ajoutée au guide d'installation (section 2).
+- **Données Steam réelles** : en lançant l'application en local, nous avons vérifié que le bandeau « données de démonstration » disparaît, que la source indique bien Steam et que les 35 jeux affichent un nombre de joueurs. Aucun identifiant Steam n'était faux.
+- **Persistance** : nous avons publié un avis et un sujet de forum sur Cyberpunk 2077, arrêté le serveur (`Ctrl + C`) puis relancé `python app.py` : les données étaient toujours présentes.
+- **Bug d'affichage repéré sur nos captures** : sous la courbe des joueurs, l'heure s'affichait en double (« 13:3030 ») tant qu'il n'y avait que 2 relevés. Nous l'avons signalé et corrigé (PR #10).
+- **Limite constatée** : au premier lancement, « Plus forte hausse » et « Tendances 24 h » restent vides, car il faut 24 h de relevés pour calculer une variation. C'est normal, mais l'interface devrait l'expliquer plutôt que d'afficher « — ».
