@@ -5,7 +5,7 @@
 <h1 align="center">Ludex</h1>
 <p align="center"><b>Classements, guides et communauté des jeux vidéo, avec la SensLab pour trouver sa sensibilité idéale</b></p>
 
-<p align="center"><a href="https://fluxy321.github.io/Ludex/"><b>Voir la démo en ligne</b></a> (version sans serveur, données de démonstration)</p>
+<p align="center"><a href="https://fluxy321.github.io/Ludex/"><b>Ouvrir Ludex en ligne</b></a> (hébergé sur GitHub Pages, vrais chiffres Steam mis à jour toutes les 30 minutes)</p>
 
 ---
 
@@ -153,6 +153,21 @@ Copier `.env.example` en `.env` à la racine pour modifier :
 
 Pour repartir de zéro, supprimer ce fichier : il est recréé au lancement suivant.
 
+### Version en ligne (GitHub Pages)
+
+Le site est en production sur **https://fluxy321.github.io/Ludex/**, sans rien installer.
+
+GitHub Pages ne sait servir que des fichiers : il ne peut pas exécuter Flask ni SQLite. La mise en ligne passe donc par une **GitHub Action** (`.github/workflows/pages.yml`) qui fait tourner le vrai backend à notre place :
+
+1. À chaque fusion sur `main`, puis toutes les 30 minutes, l'Action installe Python et les dépendances.
+2. Elle récupère la base SQLite de l'exécution précédente (cache de GitHub Actions, la base n'est jamais commitée).
+3. `backend/export_static.py` synchronise les vrais chiffres Steam, interroge la vraie API Flask et enregistre chaque réponse dans un fichier JSON (`api/games.json`, `api/history/…`).
+4. Le frontend et ces fichiers sont publiés sur la branche `gh-pages`, que GitHub Pages met en ligne.
+
+En ligne, `frontend/js/static-api.js` remplace les appels à Flask par la lecture de ces fichiers. L'interface est exactement celle de la version locale. Seule différence : sans serveur, ce qu'un visiteur publie (avis, forum, guides, jeux, calibrages) est enregistré dans son navigateur et n'est pas partagé avec les autres visiteurs. La version locale garde tout dans la base SQLite.
+
+Pour relancer une mise en ligne à la main : onglet **Actions** > « Déploiement GitHub Pages » > **Run workflow**.
+
 ---
 
 ## 3. Architecture et explication du code
@@ -167,6 +182,7 @@ Ludex/
 │   ├── steam.py            # Synchronisation avec l'API Steam + mode démonstration
 │   ├── sensitivity.py      # Conversions de sensibilité entre jeux (valeurs de yaw)
 │   ├── seed_data.py        # Jeux suivis, guides de départ
+│   ├── export_static.py    # Export du site pour GitHub Pages (lancé par la GitHub Action)
 │   └── requirements.txt    # Dépendances (Flask, python-dotenv)
 ├── frontend/               # Interface web (Membre B)
 │   ├── index.html
@@ -174,7 +190,10 @@ Ludex/
 │   └── js/
 │       ├── api.js          # Toutes les requêtes vers l'API
 │       ├── app.js          # Classement, fiche jeu (guides, avis, forum), gestion
-│       └── senslab.js      # Mini-jeu de calibrage de sensibilité
+│       ├── senslab.js      # Mini-jeu de calibrage de sensibilité
+│       └── static-api.js   # Version en ligne : lit les fichiers JSON publiés par l'Action
+├── .github/workflows/
+│   └── pages.yml           # GitHub Action : mise en production sur GitHub Pages
 ├── .env.example            # Modèle de configuration, sans secret
 ├── .gitignore
 └── README.md
@@ -269,7 +288,7 @@ Flask sert l'interface sur `http://localhost:5000/`. `frontend/js/api.js` envoie
 - [#8 Backend : API Flask + SQLite et synchronisation Steam](https://github.com/FluxY321/Ludex/pull/8), branche `back`, ferme les Issues #1 à #4
 - [#9 Frontend : classement, fiches jeux, SensLab et documentation](https://github.com/FluxY321/Ludex/pull/9), branche `front`, ferme les Issues #5 à #7
 
-Chaque PR est relue par l'autre membre avant sa fusion dans `main`. La démo statique est publiée depuis la branche `gh-pages`.
+Chaque PR est relue par l'autre membre avant sa fusion dans `main`. Le site en production est publié automatiquement sur la branche `gh-pages` par la GitHub Action.
 
 ---
 
